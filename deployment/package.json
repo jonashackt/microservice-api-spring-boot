@@ -7,7 +7,7 @@
     "dependencies": {
         "@pulumi/aws": "6.83.4",
         "@pulumi/awsx": "3.16.0",
-        "@pulumi/pulumi": "3.276.0"
+        "@pulumi/pulumi": "3.281.0"
     },
     "scripts": {
         "typecheck": "tsc --noEmit"
