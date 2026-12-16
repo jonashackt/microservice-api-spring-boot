@@ -20,7 +20,7 @@ jobs:
       - name: Set up Node for the Pulumi deployment code
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: '24'
+          node-version: '26'
 
       - name: Install Pulumi dependencies
         run: npm --prefix deployment install
