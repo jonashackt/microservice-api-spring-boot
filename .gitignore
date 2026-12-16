@@ -29,4 +29,7 @@ logback.out.xml
 security/target/
 selenium-debug.log
 
+# gh aw audit downloads
+.github/aw/logs/
+
 !.mvn/wrapper/maven-wrapper.jar
