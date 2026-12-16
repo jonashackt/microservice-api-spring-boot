@@ -25,18 +25,21 @@ engine:
 network:
   allowed:
     - java
+    - node
 tools:
   bash:
     - "mvn:*"
+    - "npm:*"
+    - "node:*"
 skills:
   - jonashackt/renovate-repair/skills/dependency-upgrade-repair@v1
 imports:
   - uses: jonashackt/renovate-repair/shared/renovate-repair.md@v1
     with:
-      stack: maven
-      build_cmd: mvn package --batch-mode --no-transfer-progress
-      app_description: a Spring Boot 3.5 / Java 21 Maven application
-      protected_excludes: ["/pom.xml"]
+      stack: maven,npm
+      build_cmd: mvn package --batch-mode --no-transfer-progress && npm --prefix deployment install && npm --prefix deployment run typecheck
+      app_description: a Spring Boot Maven application with a TypeScript Pulumi deployment in deployment/
+      protected_excludes: ["/pom.xml", "/deployment/package.json", "/deployment/package-lock.json"]
 ---
 
 # Renovate repair
