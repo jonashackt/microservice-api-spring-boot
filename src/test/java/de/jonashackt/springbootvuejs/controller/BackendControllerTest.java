@@ -3,7 +3,7 @@ package de.jonashackt.springbootvuejs.controller;
 import de.jonashackt.springbootvuejs.SpringBootVuejsApplication;
 import de.jonashackt.springbootvuejs.domain.User;
 import io.restassured.RestAssured;
-import org.apache.http.HttpStatus;
+import org.springframework.http.HttpStatus;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -35,7 +35,7 @@ public class BackendControllerTest {
 		when()
 			.get("/api/hello")
 		.then()
-			.statusCode(HttpStatus.SC_OK)
+			.statusCode(HttpStatus.OK.value())
 			.assertThat()
 				.body(is(equalTo(BackendController.HELLO_TEXT)));
 	}
@@ -49,7 +49,7 @@ public class BackendControllerTest {
             .when()
                 .post("/api/user/{lastName}/{firstName}")
             .then()
-                .statusCode(is(HttpStatus.SC_CREATED))
+                .statusCode(is(HttpStatus.CREATED.value()))
                 .extract()
                     .body().as(Long.class);
 
@@ -59,7 +59,7 @@ public class BackendControllerTest {
                 .when()
                     .get("/api/user/{id}")
                 .then()
-                    .statusCode(HttpStatus.SC_OK)
+                    .statusCode(HttpStatus.OK.value())
                     .assertThat()
                         .extract().as(User.class);
 
@@ -76,7 +76,7 @@ public class BackendControllerTest {
 		.when()
 			.get("/api/user/{id}")
 		.then()
-			.statusCode(HttpStatus.SC_NOT_FOUND);
+			.statusCode(HttpStatus.NOT_FOUND.value());
 	}
 
 	@Test
@@ -86,7 +86,7 @@ public class BackendControllerTest {
 		.when()
 			.get("/api/secured")
 		.then()
-			.statusCode(HttpStatus.SC_UNAUTHORIZED);
+			.statusCode(HttpStatus.UNAUTHORIZED.value());
 	}
 
 	@Test
@@ -97,7 +97,7 @@ public class BackendControllerTest {
 		.when()
 			.get("/api/secured")
 		.then()
-			.statusCode(HttpStatus.SC_OK)
+			.statusCode(HttpStatus.OK.value())
 			.assertThat()
 				.body(is(equalTo(BackendController.SECURED_TEXT)));
 	}
