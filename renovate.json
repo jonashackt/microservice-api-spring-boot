@@ -10,8 +10,9 @@
   ],
   "packageRules": [
     {
-      "description": "The Maven build does not test the Pulumi code, so merge by hand",
+      "description": "Deployment is manual, so only a typecheck covers the Pulumi code. Merge majors by hand",
       "matchFileNames": ["deployment/**"],
+      "matchUpdateTypes": ["major"],
       "automerge": false
     }
   ]

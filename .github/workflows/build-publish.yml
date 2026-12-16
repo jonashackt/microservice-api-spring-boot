@@ -17,6 +17,17 @@ jobs:
       - name: Build with Maven
         run: mvn package --batch-mode --no-transfer-progress
 
+      - name: Set up Node for the Pulumi deployment code
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Install Pulumi dependencies
+        run: npm --prefix deployment install
+
+      - name: Typecheck the Pulumi deployment code
+        run: npm --prefix deployment run typecheck
+
   publish-to-gh-container-registry:
     needs: build-and-test
     if: github.ref == 'refs/heads/main'
