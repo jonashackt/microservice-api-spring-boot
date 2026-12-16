@@ -12,7 +12,7 @@ import-schema:
   app_description:
     type: string
     required: true
-    description: "One short phrase describing the project, e.g. 'a Nuxt 3 application'"
+    description: "One short phrase describing the project WITHOUT version numbers, e.g. 'a Nuxt application' or 'a Spring Boot Maven multi-module application'. Renovate keeps changing the versions, the agent reads them from the manifest."
   protected_excludes:
     type: array
     items:
@@ -74,7 +74,7 @@ You repair pull requests in this repository, which is ${{ github.aw.import-input
 
 ## Skill
 
-Use the installed skill `dependency-upgrade-repair`. Its procedure applies to every stack, and it points to a reference file per stack. This repository's stack: `${{ github.aw.import-inputs.stack }}`. Read the matching file in the skill's `references/` folder. If a change touches `.github/workflows/`, read `references/github-actions.md` as well.
+Use the installed skill `dependency-upgrade-repair`. Its procedure applies to every stack, and it points to a reference file per stack. This repository's stack: `${{ github.aw.import-inputs.stack }}`. The stack can be a list such as `maven,npm`: read the reference of the stack that the failing step belongs to, and both when the failure spans them. Reference files are in the skill's `references/` folder. If a change touches `.github/workflows/`, read `references/github-actions.md` as well.
 
 ## Procedure
 
@@ -86,8 +86,8 @@ This workflow runs when the CI workflow has completed with a failure on a `renov
    - Otherwise continue.
 2. Determine what was updated and whether it is a patch, minor or major bump.
 3. Reproduce the failure with `${{ github.aw.import-inputs.build_cmd }}` and read the log. Run every command on its own: a chain with `;`, `&&` or a subshell is denied as a whole if any part is not allowed. If the build command is a chain, split it into its parts and run them one by one.
-4. Apply the smallest fix and push it to the pull request branch with `push_to_pull_request_branch`, always passing the pull request's number as `pull_request_number` (there is no triggering pull request in this run). Never remove, disable or weaken tests. The push starts a new CI run. If it fails again, this workflow runs again.
-5. If the cause is beyond what you can determine from the log and the release notes, do not guess: leave a review comment on the relevant diff line stating the exact failing command or error and what you tried. Always pass the pull request's number as `pull_request_number` to the comment tool as well.
+4. Apply the smallest fix and push it to the pull request branch with `push_to_pull_request_branch`, always passing `repo` (`${{ github.repository }}`), `pull_request_number` (there is no triggering pull request in this run), `branch` (the local branch you committed to) and `message`. Without `repo` the first call is rejected. Never remove, disable or weaken tests. The push starts a new CI run. If it fails again, this workflow runs again.
+5. If the cause is beyond what you can determine from the log and the release notes, do not guess: leave a review comment on the relevant diff line stating the exact failing command or error and what you tried. Always pass `repo` (`${{ github.repository }}`) and the pull request's number as `pull_request_number` to the comment tool as well.
 6. If the build is not failing, or the pull request is not an update you can improve, call `noop`.
 
 ## Constraints
