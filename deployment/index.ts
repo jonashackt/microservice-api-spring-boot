@@ -1,3 +1,4 @@
+import * as aws from "@pulumi/aws";
 import * as awsx from "@pulumi/awsx";
 import * as pulumi from "@pulumi/pulumi";
 
@@ -19,8 +20,12 @@ const alb = new awsx.lb.ApplicationLoadBalancer("fargateAlb", {
     listener: { port: port, protocol: "HTTP" }
 });
 
+// awsx 3 no longer creates a cluster, without one the service falls back to the (non existing) "default" cluster
+const cluster = new aws.ecs.Cluster("microservice-api-spring-boot");
+
 // Define Container image published to the GitHub Container Registry
 const service = new awsx.ecs.FargateService("microservice-api-spring-boot", {
+    cluster: cluster.arn,
     taskDefinitionArgs: {
         containers: {
             microservice_api_spring_boot: {
