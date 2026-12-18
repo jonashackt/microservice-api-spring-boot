@@ -16,7 +16,7 @@ permissions:
   issues: read
   pull-requests: read
   actions: read
-timeout-minutes: 15
+timeout-minutes: 30
 max-ai-credits: 600
 engine:
   id: claude
@@ -38,6 +38,7 @@ imports:
   - uses: jonashackt/renovate-repair/shared/renovate-repair.md@v1
     with:
       stack: maven,npm
+      migrations: majors
       build_cmd: mvn package --batch-mode --no-transfer-progress && npm --prefix deployment install && npm --prefix deployment run typecheck
       app_description: a Spring Boot Maven application with a TypeScript Pulumi deployment in deployment/
       protected_excludes: ["/pom.xml", "/deployment/package.json", "/deployment/package-lock.json"]
