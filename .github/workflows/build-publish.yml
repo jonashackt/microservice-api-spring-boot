@@ -8,11 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up JDK 21
+      - name: Set up JDK
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
-          java-version: 25.0.5+100000002.0.LTS
+          java-version-file: .java-version
 
       - name: Build with Maven
         run: mvn package --batch-mode --no-transfer-progress
@@ -20,7 +20,7 @@ jobs:
       - name: Set up Node for the Pulumi deployment code
         uses: actions/setup-node@v7.2.0
         with:
-          node-version: '26'
+          node-version-file: .node-version
 
       - name: Install Pulumi dependencies
         run: npm --prefix deployment install
