@@ -2,7 +2,7 @@
     "name": "microservice-ui-nuxt-js-deployment",
     "devDependencies": {
         "@types/node": "26.6.12",
-        "typescript": "^5.9.3"
+        "typescript": "^7.0.0"
     },
     "dependencies": {
         "@pulumi/aws": "7.58.0",
