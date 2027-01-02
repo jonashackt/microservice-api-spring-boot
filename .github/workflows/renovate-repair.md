@@ -27,9 +27,9 @@ tools:
     - "npm:*"
     - "node:*"
 skills:
-  - jonashackt/renovate-repair/skills/dependency-upgrade-repair@v0.2
+  - jonashackt/renovate-repair/skills/dependency-upgrade-repair@v0.3
 imports:
-  - uses: jonashackt/renovate-repair/shared/renovate-repair.md@v0.2
+  - uses: jonashackt/renovate-repair/shared/renovate-repair.md@v0.3
     with:
       stack: maven,npm
       migrations: majors
